@@ -258,7 +258,67 @@
         </div>
       </div>
     </section>
+
+    <!-- ================= GALERIA DE PROJETOS (PORTFÓLIO) ================= -->
+    <section class="section section-light" id="projetos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portfólio</span>
+          <h2 class="section-title">Inspire-se com nossos projetos</h2>
+          <p class="section-subtitle">
+            Selecione uma categoria abaixo ou clique em qualquer projeto para visualizar os detalhes ampliados.
+          </p>
+        </div>
+
+        <!-- Botões de Filtro -->
+        <div class="portfolio-filters" role="tablist" aria-label="Filtrar projetos por ambiente">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="cozinha">Cozinhas</button>
+          <button class="filter-btn" data-filter="dormitorio">Dormitórios</button>
+          <button class="filter-btn" data-filter="sala">Salas</button>
+          <button class="filter-btn" data-filter="corporativo">Corporativo</button>
+        </div>
+
+        <!-- Grid preenchido dinamicamente pelo script.js -->
+        <div class="portfolio-grid" id="portfolio-grid"></div>
+
+        <p class="portfolio-note">
+          * Imagens ilustrativas de referência enquanto atualizamos nosso catálogo com fotos exclusivas de entregas recentes.
+        </p>
+      </div>
+    </section>
   </main>
+
+  <!-- ================= MODAL / LIGHTBOX DE PROJETO ================= -->
+  <div class="lightbox" id="project-lightbox" aria-hidden="true" role="dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="lightbox-image-wrap">
+        <img src="" alt="" id="lightbox-img" />
+      </div>
+
+      <div class="lightbox-info">
+        <span class="lightbox-category" id="lightbox-category">Categoria</span>
+        <h3 id="lightbox-title">Título do Projeto</h3>
+        <p id="lightbox-description">Descrição detalhada do projeto.</p>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold"
+          id="lightbox-whatsapp"
+        >
+          <i data-lucide="message-circle"></i>
+          Quero um projeto parecido
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
   <a
