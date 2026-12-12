@@ -656,6 +656,185 @@ ul {
   margin-top: 28px;
 }
 
+/* ================= COMO FUNCIONA ================= */
+.step-card {
+  background-color: var(--navy-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  transition: var(--transition);
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(229, 184, 59, 0.5);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--gold-soft);
+  border: 1px solid rgba(229, 184, 59, 0.45);
+  color: var(--gold-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+}
+
+.step-card h3 {
+  font-size: 1.12rem;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* ================= DEPOIMENTOS ================= */
+.testimonial-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 30px 26px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 4px;
+  color: var(--gold-primary);
+  margin-bottom: 16px;
+}
+
+.testimonial-stars svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--gold-primary);
+}
+
+.testimonial-quote {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-style: italic;
+  margin-bottom: 22px;
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--navy-primary);
+}
+
+.testimonial-author span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ================= FORMULÁRIO DE ORÇAMENTO ================= */
+.quote-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.quote-info .section-tag,
+.quote-info .section-title,
+.quote-info .section-subtitle {
+  text-align: left;
+}
+
+.quote-benefits {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quote-benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--text-light);
+}
+
+.quote-benefit-item svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.quote-form {
+  background-color: var(--white);
+  color: var(--text-dark);
+  padding: 34px 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy-primary);
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #cbd5e1;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--navy-primary);
+  background-color: var(--white);
+  box-shadow: 0 0 0 3px rgba(229, 184, 59, 0.25);
+}
+
+.quote-submit {
+  width: 100%;
+}
+
 /* ================= LIGHTBOX / MODAL ================= */
 .lightbox {
   position: fixed;
@@ -880,8 +1059,19 @@ ul {
   }
 
   .grid-3,
-  .portfolio-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .portfolio-grid,
+  .quote-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-info .section-tag,
+  .quote-info .section-title,
+  .quote-info .section-subtitle {
+    text-align: center;
+  }
+
+  .quote-benefits {
+    align-items: center;
   }
 
   .lightbox-dialog {
@@ -901,9 +1091,8 @@ ul {
     padding: 68px 0;
   }
 
-  .grid-3,
   .grid-4,
-  .portfolio-grid {
+  .form-row {
     grid-template-columns: 1fr;
   }
 
@@ -917,6 +1106,10 @@ ul {
 
   .hero-actions .btn {
     width: 100%;
+  }
+
+  .quote-form {
+    padding: 24px 18px;
   }
 
   .whatsapp-float {

@@ -287,53 +287,114 @@
         </p>
       </div>
     </section>
-  </main>
 
-  <!-- ================= MODAL / LIGHTBOX DE PROJETO ================= -->
-  <div class="lightbox" id="project-lightbox" aria-hidden="true" role="dialog" aria-labelledby="lightbox-title">
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-    <div class="lightbox-dialog">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização">
-        <i data-lucide="x"></i>
-      </button>
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section class="section section-navy" id="como-funciona">
+      <div class="container">
+        <div class="section-header section-header-light">
+          <span class="section-tag">Passo a Passo</span>
+          <h2 class="section-title">Como funciona o seu projeto</h2>
+          <p class="section-subtitle">
+            Um processo simples, organizado e acompanhado de perto do primeiro contato até a entrega final.
+          </p>
+        </div>
 
-      <div class="lightbox-image-wrap">
-        <img src="" alt="" id="lightbox-img" />
+        <div class="grid-4">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Contato &amp; Briefing</h3>
+            <p>Você fala com a nossa equipe pelo WhatsApp, conta o que precisa e compartilha medidas ou ideias.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Projeto &amp; Orçamento</h3>
+            <p>Definimos acabamentos, ferragens e layout sob medida com proposta clara e alinhada ao seu objetivo.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Fabricação Sob Medida</h3>
+            <p>As peças são produzidas com atenção aos detalhes, cortes precisos e controle de qualidade.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">04</span>
+            <h3>Entrega &amp; Montagem</h3>
+            <p>Agendamos a instalação com cuidado, regulagem de portas e gavetas e entrega limpa e pronta para uso.</p>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="lightbox-info">
-        <span class="lightbox-category" id="lightbox-category">Categoria</span>
-        <h3 id="lightbox-title">Título do Projeto</h3>
-        <p id="lightbox-description">Descrição detalhada do projeto.</p>
+    <!-- ================= DEPOIMENTOS ================= -->
+    <section class="section section-light" id="depoimentos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Depoimentos</span>
+          <h2 class="section-title">Quem já transformou o espaço</h2>
+          <p class="section-subtitle">
+            Avaliações ilustrativas de referência para demonstrar o padrão de atendimento e confiança.
+          </p>
+        </div>
 
-        <a
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-gold"
-          id="lightbox-whatsapp"
-        >
-          <i data-lucide="message-circle"></i>
-          Quero um projeto parecido
-        </a>
+        <div class="grid-3">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 de 5 estrelas">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "A cozinha ficou exatamente como imaginávamos. Cada canto foi aproveitado e a montagem foi muito caprichada."
+            </p>
+            <div class="testimonial-author">
+              <strong>Cliente Residencial</strong>
+              <span>Cozinha Planejada &bull; Exemplo</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 de 5 estrelas">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Atendimento direto, sem enrolação, bom acabamento nas portas e gavetas e prazo respeitado do início ao fim."
+            </p>
+            <div class="testimonial-author">
+              <strong>Cliente Residencial</strong>
+              <span>Dormitório &amp; Painel &bull; Exemplo</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 de 5 estrelas">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Os móveis do nosso espaço comercial trouxeram muito mais organização e presença para receber clientes."
+            </p>
+            <div class="testimonial-author">
+              <strong>Cliente Corporativo</strong>
+              <span>Escritório Sob Medida &bull; Exemplo</span>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
-  <a
-    href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Estava%20no%20site%20da%20MC%20M%C3%B3veis%20Projetados%20e%20gostaria%20de%20atendimento."
-    target="_blank"
-    rel="noopener noreferrer"
-    class="whatsapp-float"
-    aria-label="Falar no WhatsApp principal (85) 99420-7447"
-    title="Falar no WhatsApp"
-  >
-    <i data-lucide="message-circle"></i>
-    <span class="whatsapp-tooltip">Orçamento Rápido</span>
-  </a>
-
-  <!-- JS Principal -->
-  <script src="js/script.js"></script>
-</body>
-</html>
+    <!-- ================= FORMULÁRIO DE ORÇAMENTO RÁPIDO ================= -->
+    <section class="section section-navy" id="orcamento">
+      <div class="container quote-wrapper">
+        <div class="quote-info">
+          <span class="section-tag">Or

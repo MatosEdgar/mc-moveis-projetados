@@ -179,4 +179,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Renderização inicial
   renderizarProjetos('todos');
+
+  // ================= FORMULÁRIO DE ORÇAMENTO PARA WHATSAPP =================
+  const quoteForm = document.getElementById('quote-form');
+
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const nome = document.getElementById('client-name').value.trim();
+      const localizacao = document.getElementById('client-location').value.trim();
+      const ambiente = document.getElementById('project-environment').value;
+      const detalhes = document.getElementById('project-details').value.trim();
+
+      if (!nome || !ambiente) {
+        return;
+      }
+
+      const linhas = [
+        'Olá! Vim pelo site da *MC Móveis Projetados* e gostaria de solicitar um orçamento:',
+        `*Nome:* ${nome}`
+      ];
+
+      if (localizacao) {
+        linhas.push(`*Localização:* ${localizacao}`);
+      }
+
+      linhas.push(`*Ambiente:* ${ambiente}`);
+
+      if (detalhes) {
+        linhas.push(`*Detalhes:* ${detalhes}`);
+      }
+
+      const textoCodificado = encodeURIComponent(linhas.join('\n'));
+      const urlWhatsApp = `https://wa.me/${WHATSAPP_PRINCIPAL}?text=${textoCodificado}`;
+
+      window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+    });
+  }
 });
