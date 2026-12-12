@@ -13,6 +13,7 @@
   --text-muted: #5a6577;
   --text-light: #e2e8f0;
   --border-light: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(22, 42, 69, 0.1);
 
   --whatsapp-green: #25d366;
   --whatsapp-hover: #1ebe5d;
@@ -65,6 +66,74 @@ ul {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
+}
+
+/* ================= SEÇÕES GERAIS ================= */
+.section {
+  padding: 92px 0;
+}
+
+.section-light {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.section-navy {
+  background-color: var(--navy-primary);
+  color: var(--white);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--gold-hover);
+  margin-bottom: 10px;
+}
+
+.section-navy .section-tag {
+  color: var(--gold-primary);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  line-height: 1.2;
+  color: var(--navy-primary);
+  margin-bottom: 14px;
+}
+
+.section-header-light .section-title {
+  color: var(--white);
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.section-header-light .section-subtitle {
+  color: var(--text-light);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 
 /* ================= BOTÕES ================= */
@@ -243,7 +312,6 @@ ul {
   display: flex;
   align-items: center;
   background-color: var(--navy-primary);
-  /* Imagem ilustrativa de cozinha/sala projetada de alto padrão */
   background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
   background-size: cover;
   background-position: center;
@@ -349,6 +417,127 @@ ul {
   color: #cbd5e1;
 }
 
+/* ================= DIFERENCIAIS ================= */
+.feature-card {
+  background-color: var(--white);
+  padding: 34px 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(229, 184, 59, 0.5);
+}
+
+.feature-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  background-color: var(--gold-soft);
+  color: var(--navy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.feature-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.feature-card h3 {
+  font-size: 1.18rem;
+  color: var(--navy-primary);
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+/* ================= AMBIENTES PLANEJADOS ================= */
+.room-card {
+  background-color: var(--navy-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.room-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(229, 184, 59, 0.55);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+}
+
+.room-image {
+  height: 190px;
+  overflow: hidden;
+}
+
+.room-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.room-card:hover .room-image img {
+  transform: scale(1.06);
+}
+
+.room-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.room-body h3 {
+  font-size: 1.15rem;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.room-body p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.room-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold-primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: var(--transition);
+}
+
+.room-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.room-link:hover {
+  color: var(--gold-hover);
+}
+
+.room-link:hover svg {
+  transform: translateX(4px);
+}
+
 /* ================= BOTÃO FLUTUANTE WHATSAPP ================= */
 .whatsapp-float {
   position: fixed;
@@ -400,6 +589,12 @@ ul {
 }
 
 /* ================= RESPONSIVIDADE ================= */
+@media (max-width: 1100px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 992px) {
   .menu-toggle {
     display: flex;
@@ -451,9 +646,21 @@ ul {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 576px) {
+  .section {
+    padding: 68px 0;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
   .hero {
     padding: 120px 0 60px;
   }
