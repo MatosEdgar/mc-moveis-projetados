@@ -406,4 +406,187 @@
           <div class="quote-benefits">
             <div class="quote-benefit-item">
               <i data-lucide="check-circle-2"></i>
-              <span>Atendimento direto pelo WhatsApp
+              <span>Atendimento direto pelo WhatsApp <strong>(85) 99420-7447</strong></span>
+            </div>
+            <div class="quote-benefit-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Orçamento personalizado conforme o ambiente e medidas</span>
+            </div>
+            <div class="quote-benefit-item">
+              <i data-lucide="check-circle-2"></i>
+              <span>Ideal para projetos residenciais ou comerciais</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="quote-form" id="quote-form">
+          <div class="form-group">
+            <label for="client-name">Seu nome *</label>
+            <input
+              type="text"
+              id="client-name"
+              name="clientName"
+              placeholder="Ex.: Mariana Silva"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="client-location">Bairro / Cidade</label>
+              <input
+                type="text"
+                id="client-location"
+                name="clientLocation"
+                placeholder="Ex.: Caucaia / Fortaleza"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="project-environment">Ambiente principal *</label>
+              <select id="project-environment" name="projectEnvironment" required>
+                <option value="" disabled selected>Selecione...</option>
+                <option value="Cozinha / Área Gourmet">Cozinha / Área Gourmet</option>
+                <option value="Dormitório / Closet">Dormitório / Closet</option>
+                <option value="Sala / Painel de TV">Sala / Painel de TV</option>
+                <option value="Escritório / Comércio">Escritório / Comércio</option>
+                <option value="Mais de um ambiente">Mais de um ambiente</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="project-details">Detalhes do projeto ou medidas aproximadas</label>
+            <textarea
+              id="project-details"
+              name="projectDetails"
+              rows="4"
+              placeholder="Conte brevemente o que deseja (ex.: armários superiores e inferiores, guarda-roupa com espelho, previsão de mudança...)"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-lg quote-submit">
+            <i data-lucide="send"></i>
+            Enviar para o WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand" aria-label="Voltar ao início">
+          <img src="img/logo.jpeg" alt="Logo MC Móveis Projetados" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-title">MC</span>
+            <span class="brand-subtitle">Móveis Projetados</span>
+          </div>
+        </a>
+        <p>
+          Móveis sob medida com foco em funcionalidade, acabamento e confiança para residências e empresas.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#ambientes">Ambientes</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#orcamento">Solicitar Orçamento</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Atendimento WhatsApp</h4>
+        <ul>
+          <li>
+            <a
+              href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20MC%20M%C3%B3veis%20Projetados."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i data-lucide="phone-call"></i>
+              <span>(85) 99420.7447 (Principal)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/5585988296068?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20MC%20M%C3%B3veis%20Projetados."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i data-lucide="phone"></i>
+              <span>(85) 98829.6068</span>
+            </a>
+          </li>
+        </ul>
+        <p class="footer-note">
+          Informações de nome completo, endereço e redes sociais podem ser atualizadas assim que confirmadas.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <span>&copy; 2026 MC Móveis Projetados. Todos os direitos reservados.</span>
+        <span>Desenvolvido com HTML, CSS e JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL / LIGHTBOX DE PROJETO ================= -->
+  <div class="lightbox" id="project-lightbox" aria-hidden="true" role="dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="lightbox-image-wrap">
+        <img src="" alt="" id="lightbox-img" />
+      </div>
+
+      <div class="lightbox-info">
+        <span class="lightbox-category" id="lightbox-category">Categoria</span>
+        <h3 id="lightbox-title">Título do Projeto</h3>
+        <p id="lightbox-description">Descrição detalhada do projeto.</p>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold"
+          id="lightbox-whatsapp"
+        >
+          <i data-lucide="message-circle"></i>
+          Quero um projeto parecido
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+  <a
+    href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Estava%20no%20site%20da%20MC%20M%C3%B3veis%20Projetados%20e%20gostaria%20de%20atendimento."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Falar no WhatsApp principal (85) 99420-7447"
+    title="Falar no WhatsApp"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+    </svg>
+    <span class="whatsapp-tooltip">Orçamento Rápido</span>
+  </a>
+
+  <!-- JS Principal -->
+  <script src="js/script.js"></script>
+</body>
+</html>

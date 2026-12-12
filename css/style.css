@@ -1046,7 +1046,7 @@ ul {
   position: fixed;
   bottom: 26px;
   right: 26px;
-  z-index: 999;
+  z-index: 9999;
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -1060,8 +1060,8 @@ ul {
 }
 
 .whatsapp-float svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
 }
 
 .whatsapp-float:hover {
