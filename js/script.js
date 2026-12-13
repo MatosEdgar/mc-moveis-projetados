@@ -33,15 +33,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ================= DADOS DO PORTFÓLIO (FÁCIL DE TROCAR PELAS FOTOS REAIS) =================
+  // ================= DADOS DO PORTFÓLIO =================
   const WHATSAPP_PRINCIPAL = '5585994207447';
 
   const projetos = [
     {
+      titulo: 'Cristaleira em Vidro e Balcão Buffet Sob Medida',
+      categoria: 'sala',
+      categoriaLabel: 'Sala',
+      tipo: 'video',
+      midia: 'video/cristaleira-balcao.mp4',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: cristaleira vertical com portas altas em vidro fumê/reflecta e perfis metálicos, integrada a balcão buffet com 4 portas, 4 gavetas e puxadores perfil.'
+    },
+    {
       titulo: 'Cozinha Planejada com Ilha Gourmet',
       categoria: 'cozinha',
       categoriaLabel: 'Cozinha',
-      imagem: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80',
+      tipo: 'imagem',
+      midia: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80',
+      real: false,
       descricao:
         'Armários superiores e inferiores em MDF de alta resistência, torre quente embutida, iluminação em LED e ferragens com amortecimento suave.'
     },
@@ -49,7 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
       titulo: 'Closet Sob Medida com Iluminação Interna',
       categoria: 'dormitorio',
       categoriaLabel: 'Dormitório',
-      imagem: 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1000&q=80',
+      tipo: 'imagem',
+      midia: 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1000&q=80',
+      real: false,
       descricao:
         'Divisórias inteligentes com cabideiros duplos, gaveteiros organizadores, sapateira deslizante e acabamento amadeirado sofisticado.'
     },
@@ -57,7 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
       titulo: 'Painel Ripado e Rack Suspenso',
       categoria: 'sala',
       categoriaLabel: 'Sala',
-      imagem: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80',
+      tipo: 'imagem',
+      midia: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80',
+      real: false,
       descricao:
         'Painel ripado do piso ao teto com passagem oculta de fiação, fita de LED quente e rack suspenso minimalista.'
     },
@@ -65,23 +81,19 @@ document.addEventListener('DOMContentLoaded', () => {
       titulo: 'Dormitório Casal Completo',
       categoria: 'dormitorio',
       categoriaLabel: 'Dormitório',
-      imagem: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80',
+      tipo: 'imagem',
+      midia: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80',
+      real: false,
       descricao:
         'Guarda-roupa de portas de correr com espelho, cabeceira estofada integrada e mesas de cabeceira suspensas.'
-    },
-    {
-      titulo: 'Cozinha Compacta Funcional',
-      categoria: 'cozinha',
-      categoriaLabel: 'Cozinha',
-      imagem: 'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1000&q=80',
-      descricao:
-        'Aproveitamento máximo de espaço para apartamentos, com nichos para eletros, puxadores perfil e acabamento fácil de limpar.'
     },
     {
       titulo: 'Sala Executiva & Recepção',
       categoria: 'corporativo',
       categoriaLabel: 'Corporativo',
-      imagem: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+      tipo: 'imagem',
+      midia: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+      real: false,
       descricao:
         'Mesa de reunião, armários de arquivo e painel institucional projetados para transmitir credibilidade e organização.'
     }
@@ -94,18 +106,46 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightbox = document.getElementById('project-lightbox');
   const lightboxBackdrop = document.getElementById('lightbox-backdrop');
   const lightboxClose = document.getElementById('lightbox-close');
-  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxMediaWrap = document.getElementById('lightbox-media-wrap');
   const lightboxCategory = document.getElementById('lightbox-category');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxDescription = document.getElementById('lightbox-description');
   const lightboxWhatsapp = document.getElementById('lightbox-whatsapp');
 
   function abrirLightbox(projeto) {
-    if (!lightbox) return;
+    if (!lightbox || !lightboxMediaWrap) return;
 
-    lightboxImg.src = projeto.imagem;
-    lightboxImg.alt = projeto.titulo;
-    lightboxCategory.textContent = projeto.categoriaLabel;
+    lightboxMediaWrap.innerHTML = '';
+
+    if (projeto.tipo === 'video') {
+      const videoEl = document.createElement('video');
+      videoEl.src = projeto.midia;
+      videoEl.muted = true;
+      videoEl.defaultMuted = true;
+      videoEl.loop = true;
+      videoEl.autoplay = true;
+      videoEl.playsInline = true;
+      videoEl.controls = true;
+      videoEl.setAttribute('muted', '');
+      videoEl.setAttribute('playsinline', '');
+      // Garante que o áudio permaneça mudo mesmo se o utilizador mexer nos controlos
+      videoEl.addEventListener('volumechange', () => {
+        if (!videoEl.muted || videoEl.volume > 0) {
+          videoEl.muted = true;
+          videoEl.volume = 0;
+        }
+      });
+      lightboxMediaWrap.appendChild(videoEl);
+    } else {
+      const imgEl = document.createElement('img');
+      imgEl.src = projeto.midia;
+      imgEl.alt = projeto.titulo;
+      lightboxMediaWrap.appendChild(imgEl);
+    }
+
+    lightboxCategory.textContent = projeto.real
+      ? `${projeto.categoriaLabel} • Projeto Real`
+      : projeto.categoriaLabel;
     lightboxTitle.textContent = projeto.titulo;
     lightboxDescription.textContent = projeto.descricao;
 
@@ -121,6 +161,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function fecharLightbox() {
     if (!lightbox) return;
+
+    const activeVideo = lightboxMediaWrap ? lightboxMediaWrap.querySelector('video') : null;
+    if (activeVideo) {
+      activeVideo.pause();
+    }
+
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -139,13 +185,29 @@ document.addEventListener('DOMContentLoaded', () => {
     filtrados.forEach((projeto) => {
       const card = document.createElement('article');
       card.className = 'project-card';
+
+      const midiaHtml =
+        projeto.tipo === 'video'
+          ? `<video src="${projeto.midia}" muted autoplay loop playsinline preload="metadata"></video>`
+          : `<img src="${projeto.midia}" alt="${projeto.titulo}" loading="lazy" />`;
+
+      const seloRealHtml = projeto.real
+        ? `<span class="project-badge project-badge-real">Projeto Real</span>`
+        : '';
+
+      const acaoTexto = projeto.tipo === 'video' ? 'Ver vídeo ampliado' : 'Ver detalhes';
+      const acaoIcone = projeto.tipo === 'video' ? 'play-circle' : 'maximize-2';
+
       card.innerHTML = `
-        <img src="${projeto.imagem}" alt="${projeto.titulo}" loading="lazy" />
+        ${midiaHtml}
         <div class="project-overlay">
-          <span class="project-badge">${projeto.categoriaLabel}</span>
+          <div class="project-badges">
+            <span class="project-badge">${projeto.categoriaLabel}</span>
+            ${seloRealHtml}
+          </div>
           <h3>${projeto.titulo}</h3>
           <span class="project-zoom">
-            <i data-lucide="maximize-2"></i> Ver detalhes
+            <i data-lucide="${acaoIcone}"></i> ${acaoTexto}
           </span>
         </div>
       `;
