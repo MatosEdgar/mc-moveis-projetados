@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ================= DADOS DO PORTFÓLIO =================
+  // ================= DADOS DO PORTFÓLIO (DOIS VÍDEOS SEPARADOS) =================
   const WHATSAPP_PRINCIPAL = '5585994207447';
 
   const projetos = [
@@ -46,6 +46,16 @@ document.addEventListener('DOMContentLoaded', () => {
       real: true,
       descricao:
         'Projeto real executado sob medida: cozinha completa em "L" com bancada amadeirada, balcão de pia, gavetões, nichos abertos, espaço para cooktop e armários superiores até o teto.'
+    },
+    {
+      titulo: 'Cristaleira em Vidro e Balcão Buffet Sob Medida',
+      categoria: 'sala',
+      categoriaLabel: 'Sala',
+      tipo: 'video',
+      midia: 'video/cristaleira-balcao.mp4',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: cristaleira vertical com portas altas em vidro fumê/reflecta e perfis metálicos, integrada a balcão buffet com 4 portas, 4 gavetas e puxadores perfil.'
     },
     {
       titulo: 'Closet Sob Medida com Iluminação Interna',
