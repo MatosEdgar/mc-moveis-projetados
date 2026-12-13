@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       midia: 'video/cozinha-completa.mp4',
       real: true,
       descricao:
-        'Projeto real executado sob medida: cozinha completa em "L" com bancada amadeirada, balcão de pia, gavetões, nichos abertos, espaço para cooktop e armários superiores até o teto.'
+        'Projeto real executado sob medida: cozinha completa em "L" com bancada em pedra de marmória em tom amadeirado, balcão de pia, gavetões, nichos abertos, espaço para cooktop e armários superiores até o teto.'
     },
     {
       titulo: 'Cristaleira em Vidro e Balcão Buffet Sob Medida',
