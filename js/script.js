@@ -38,24 +38,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const projetos = [
     {
-      titulo: 'Cristaleira em Vidro e Balcão Buffet Sob Medida',
-      categoria: 'sala',
-      categoriaLabel: 'Sala',
-      tipo: 'video',
-      midia: 'video/cristaleira-balcao.mp4',
-      real: true,
-      descricao:
-        'Projeto real executado sob medida: cristaleira vertical com portas altas em vidro fumê/reflecta e perfis metálicos, integrada a balcão buffet com 4 portas, 4 gavetas e puxadores perfil.'
-    },
-    {
-      titulo: 'Cozinha Planejada com Ilha Gourmet',
+      titulo: 'Cozinha Planejada Completa em "L"',
       categoria: 'cozinha',
       categoriaLabel: 'Cozinha',
-      tipo: 'imagem',
-      midia: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80',
-      real: false,
+      tipo: 'video',
+      midia: 'video/cozinha-completa.mp4',
+      real: true,
       descricao:
-        'Armários superiores e inferiores em MDF de alta resistência, torre quente embutida, iluminação em LED e ferragens com amortecimento suave.'
+        'Projeto real executado sob medida: cozinha completa em "L" com bancada amadeirada, balcão de pia, gavetões, nichos abertos, espaço para cooktop e armários superiores até o teto.'
     },
     {
       titulo: 'Closet Sob Medida com Iluminação Interna',
@@ -128,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
       videoEl.controls = true;
       videoEl.setAttribute('muted', '');
       videoEl.setAttribute('playsinline', '');
-      // Garante que o áudio permaneça mudo mesmo se o utilizador mexer nos controlos
       videoEl.addEventListener('volumechange', () => {
         if (!videoEl.muted || videoEl.volume > 0) {
           videoEl.muted = true;
