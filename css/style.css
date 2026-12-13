@@ -849,6 +849,85 @@ ul {
   width: 100%;
 }
 
+/* ================= LOCALIZAÇÃO & MAPA ================= */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.location-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.location-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.location-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background-color: var(--gold-soft);
+  color: var(--navy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.location-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.location-item h3 {
+  font-size: 1.08rem;
+  color: var(--navy-primary);
+  margin-bottom: 4px;
+}
+
+.location-item p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.location-actions {
+  padding-top: 8px;
+}
+
+.location-actions .btn {
+  width: 100%;
+}
+
+.map-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-sm);
+  min-height: 330px;
+  background-color: #e2e8f0;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  border: 0;
+  display: block;
+}
+
 /* ================= RODAPÉ ================= */
 .footer {
   background-color: var(--navy-dark);
@@ -859,7 +938,7 @@ ul {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.2fr;
+  grid-template-columns: 1.3fr 0.9fr 1.4fr;
   gap: 36px;
   padding-bottom: 48px;
 }
@@ -904,8 +983,8 @@ ul {
 
 .footer-contact a {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
   color: var(--white);
   transition: var(--transition);
 }
@@ -918,12 +997,8 @@ ul {
   width: 17px;
   height: 17px;
   color: var(--gold-primary);
-}
-
-.footer-note {
-  margin-top: 14px;
-  font-size: 0.8rem;
-  color: #94a3b8;
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .footer-bottom {
@@ -1179,6 +1254,7 @@ ul {
   .grid-3,
   .portfolio-grid,
   .quote-wrapper,
+  .location-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -1227,7 +1303,8 @@ ul {
     width: 100%;
   }
 
-  .quote-form {
+  .quote-form,
+  .location-card {
     padding: 24px 18px;
   }
 
