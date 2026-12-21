@@ -54,6 +54,26 @@ document.addEventListener('DOMContentLoaded', () => {
         'Projeto real executado sob medida: cozinha completa em "L" com bancada em pedra de marmória em tom amadeirado, balcão de pia, gavetões, nichos abertos, espaço para cooktop e armários superiores até o teto.'
     },
     {
+      titulo: 'Cozinha em "L" — Armários Superiores, Inferiores e Bancada',
+      categoria: 'cozinha',
+      categoriaLabel: 'Cozinha',
+      tipo: 'imagem',
+      midia: 'img/cozinha-armarios-01.jpeg',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: armários superiores com nichos abertos, balcão inferior com gavetões e bancada em pedra de marmória em tom amadeirado com cooktop e forno embutido.'
+    },
+    {
+      titulo: 'Cozinha em "L" — Torre da Geladeira e Modulação',
+      categoria: 'cozinha',
+      categoriaLabel: 'Cozinha',
+      tipo: 'imagem',
+      midia: 'img/cozinha-armarios-02.jpeg',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: armários aéreos até o teto integrados à geladeira, nicho de canto, cuba com torneira gourmet e acabamento planejado.'
+    },
+    {
       titulo: 'Cristaleira em Vidro e Balcão Buffet Sob Medida',
       categoria: 'sala',
       categoriaLabel: 'Sala',
