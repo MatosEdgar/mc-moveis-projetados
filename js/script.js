@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Inicializa ícones Lucide
   if (window.lucide) {
     lucide.createIcons();
   }
@@ -9,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const navMenu = document.getElementById('nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  // Efeito de sombra no cabeçalho ao rolar
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
@@ -18,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Abrir / fechar menu mobile
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
       const isOpen = navMenu.classList.toggle('open');
@@ -33,10 +30,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ================= DADOS DO PORTFÓLIO (DOIS VÍDEOS SEPARADOS) =================
   const WHATSAPP_PRINCIPAL = '5585994207447';
 
   const projetos = [
+    {
+      titulo: 'Dormitório Planejado em Madeira',
+      categoria: 'dormitorio',
+      categoriaLabel: 'Dormitório',
+      tipo: 'video',
+      midia: 'video/dormitorio-madeira.mp4',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida (sem as camas): cabeceiras em madeira com painel claro, criado-mudo suspenso central, bancada/módulo suspenso e prateleira superior.'
+    },
     {
       titulo: 'Cozinha Planejada Completa em "L"',
       categoria: 'cozinha',
@@ -78,16 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'Painel ripado do piso ao teto com passagem oculta de fiação, fita de LED quente e rack suspenso minimalista.'
     },
     {
-      titulo: 'Dormitório Casal Completo',
-      categoria: 'dormitorio',
-      categoriaLabel: 'Dormitório',
-      tipo: 'imagem',
-      midia: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80',
-      real: false,
-      descricao:
-        'Guarda-roupa de portas de correr com espelho, cabeceira estofada integrada e mesas de cabeceira suspensas.'
-    },
-    {
       titulo: 'Sala Executiva & Recepção',
       categoria: 'corporativo',
       categoriaLabel: 'Corporativo',
@@ -102,7 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const portfolioGrid = document.getElementById('portfolio-grid');
   const filterButtons = document.querySelectorAll('.filter-btn');
 
-  // Lightbox elementos
   const lightbox = document.getElementById('project-lightbox');
   const lightboxBackdrop = document.getElementById('lightbox-backdrop');
   const lightboxClose = document.getElementById('lightbox-close');
@@ -220,7 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Eventos nos botões de filtro
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       filterButtons.forEach((b) => b.classList.remove('active'));
@@ -229,7 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Eventos para fechar lightbox
   if (lightboxClose) lightboxClose.addEventListener('click', fecharLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', fecharLightbox);
   document.addEventListener('keydown', (e) => {
@@ -238,10 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Renderização inicial
   renderizarProjetos('todos');
 
-  // ================= FORMULÁRIO DE ORÇAMENTO PARA WHATSAPP =================
   const quoteForm = document.getElementById('quote-form');
 
   if (quoteForm) {
