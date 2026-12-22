@@ -100,6 +100,16 @@ document.addEventListener('DOMContentLoaded', () => {
         'Projeto real executado sob medida: cristaleira vertical com portas altas em vidro fumê/reflecta e perfis metálicos, integrada a balcão buffet com 4 portas, 4 gavetas e puxadores perfil.'
     },
     {
+      titulo: 'Mesa de Escritório Dupla com Armário Superior',
+      categoria: 'corporativo',
+      categoriaLabel: 'Corporativo',
+      tipo: 'video',
+      midia: 'video/mesa-escritorio-dupla.mp4',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: bancada dupla em azul-marinho com passa-fios, divisória central, gaveteiro branco com frentes escuras e armário aéreo amadeirado para documentos.'
+    },
+    {
       titulo: 'Cozinha em "L" — Armários Superiores, Inferiores e Bancada',
       categoria: 'cozinha',
       categoriaLabel: 'Cozinha',
@@ -233,29 +243,25 @@ document.addEventListener('DOMContentLoaded', () => {
       let touchStartX = 0;
 
       const container = document.createElement('div');
-      container.style.cssText =
-        'box-sizing:border-box;position:relative;width:100%;max-width:100%;height:100%;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background:#091322;overflow:hidden;';
+      container.className = 'lightbox-gallery';
 
       const palco = document.createElement('div');
-      palco.style.cssText =
-        'box-sizing:border-box;position:relative;flex:1;width:100%;max-width:100%;min-height:220px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:38px 46px 10px;touch-action:pan-y;';
+      palco.className = 'lightbox-gallery-stage';
+      palco.style.touchAction = 'pan-y';
 
       const imgEl = document.createElement('img');
       imgEl.src = projeto.galeria[0].src;
       imgEl.alt = projeto.titulo;
-      imgEl.style.cssText =
-        'box-sizing:border-box;width:100%;max-width:100%;height:100%;max-height:42vh;object-fit:contain;border-radius:6px;';
 
       const contador = document.createElement('span');
-      contador.style.cssText =
-        'position:absolute;top:10px;left:10px;z-index:4;padding:4px 10px;border-radius:999px;background:rgba(9,19,34,0.88);color:#e5b83b;font-size:12px;font-weight:700;border:1px solid rgba(229,184,59,0.5);';
+      contador.className = 'lightbox-gallery-counter';
 
-      const criarSeta = (simbolo, lado, delta) => {
+      const criarSeta = (simbolo, direcao, delta) => {
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.className = `lightbox-gallery-arrow ${direcao}`;
         btn.innerHTML = simbolo;
         btn.setAttribute('aria-label', delta < 0 ? 'Foto anterior' : 'Próxima foto');
-        btn.style.cssText = `position:absolute;top:50%;${lado}:8px;transform:translateY(-50%);z-index:5;flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(229,184,59,0.75);background:rgba(9,19,34,0.9);color:#e5b83b;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           atualizarFoto(indiceAtual + delta);
@@ -278,14 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
 
       const barraInferior = document.createElement('div');
-      barraInferior.style.cssText =
-        'box-sizing:border-box;width:100%;max-width:100%;display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:rgba(9,19,34,0.96);';
+      barraInferior.className = 'lightbox-gallery-footer';
 
       const thumbs = document.createElement('div');
-      thumbs.style.cssText = 'display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;max-width:100%;';
+      thumbs.className = 'lightbox-gallery-thumbs';
 
       const dots = document.createElement('div');
-      dots.style.cssText = 'display:flex;justify-content:center;gap:6px;';
+      dots.className = 'lightbox-gallery-dots';
 
       const botoesThumb = [];
       const botoesDot = [];
@@ -293,18 +298,16 @@ document.addEventListener('DOMContentLoaded', () => {
       projeto.galeria.forEach((item, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.className = 'lightbox-gallery-thumb';
         btn.textContent = item.legenda || `Foto ${idx + 1}`;
-        btn.style.cssText =
-          'flex-shrink:0;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;';
         btn.addEventListener('click', () => atualizarFoto(idx));
         thumbs.appendChild(btn);
         botoesThumb.push(btn);
 
         const dot = document.createElement('button');
         dot.type = 'button';
+        dot.className = 'lightbox-gallery-dot';
         dot.setAttribute('aria-label', `Ir para foto ${idx + 1}`);
-        dot.style.cssText =
-          'width:9px;height:9px;border-radius:50%;border:none;padding:0;cursor:pointer;background:rgba(255,255,255,0.35);';
         dot.addEventListener('click', () => atualizarFoto(idx));
         dots.appendChild(dot);
         botoesDot.push(dot);
@@ -317,16 +320,11 @@ document.addEventListener('DOMContentLoaded', () => {
         contador.textContent = `${indiceAtual + 1} / ${total}`;
 
         botoesThumb.forEach((b, i) => {
-          const ativo = i === indiceAtual;
-          b.style.borderColor = ativo ? '#e5b83b' : 'rgba(255,255,255,0.25)';
-          b.style.background = ativo ? '#e5b83b' : 'transparent';
-          b.style.color = ativo ? '#0f1e33' : '#fff';
+          b.classList.toggle('active', i === indiceAtual);
         });
 
         botoesDot.forEach((d, i) => {
-          const ativo = i === indiceAtual;
-          d.style.background = ativo ? '#e5b83b' : 'rgba(255,255,255,0.35)';
-          d.style.transform = ativo ? 'scale(1.2)' : 'scale(1)';
+          d.classList.toggle('active', i === indiceAtual);
         });
       }
 
@@ -335,8 +333,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       palco.appendChild(imgEl);
       palco.appendChild(contador);
-      palco.appendChild(criarSeta('&#8249;', 'left', -1));
-      palco.appendChild(criarSeta('&#8250;', 'right', 1));
+      palco.appendChild(criarSeta('&#8249;', 'prev', -1));
+      palco.appendChild(criarSeta('&#8250;', 'next', 1));
 
       barraInferior.appendChild(thumbs);
       barraInferior.appendChild(dots);
