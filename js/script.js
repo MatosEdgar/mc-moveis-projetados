@@ -231,27 +231,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const container = document.createElement('div');
       container.style.cssText =
-        'position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;background:#091322;';
+        'position:relative;width:100%;height:100%;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;background:#091322;';
 
       const palco = document.createElement('div');
       palco.style.cssText =
-        'position:relative;flex:1;width:100%;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;';
+        'position:relative;flex:1;width:100%;min-height:240px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;';
 
       const imgEl = document.createElement('img');
       imgEl.src = projeto.galeria[0].src;
       imgEl.alt = projeto.titulo;
-      imgEl.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      imgEl.style.cssText = 'width:100%;height:100%;max-height:420px;object-fit:contain;border-radius:6px;';
 
       const contador = document.createElement('span');
       contador.style.cssText =
-        'position:absolute;top:12px;left:12px;z-index:4;padding:4px 10px;border-radius:999px;background:rgba(9,19,34,0.82);color:#e5b83b;font-size:12px;font-weight:700;border:1px solid rgba(229,184,59,0.45);';
+        'position:absolute;top:12px;left:12px;z-index:4;padding:4px 10px;border-radius:999px;background:rgba(9,19,34,0.88);color:#e5b83b;font-size:12px;font-weight:700;border:1px solid rgba(229,184,59,0.5);';
 
       const criarSeta = (simbolo, lado, delta) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.innerHTML = simbolo;
         btn.setAttribute('aria-label', delta < 0 ? 'Foto anterior' : 'Próxima foto');
-        btn.style.cssText = `position:absolute;top:50%;${lado}:12px;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:1px solid rgba(229,184,59,0.65);background:rgba(9,19,34,0.82);color:#e5b83b;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;`;
+        btn.style.cssText = `position:absolute;top:50%;${lado}:10px;transform:translateY(-50%);z-index:5;flex-shrink:0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(229,184,59,0.75);background:rgba(9,19,34,0.88);color:#e5b83b;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           atualizarFoto(indiceAtual + delta);
@@ -261,10 +261,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const barraInferior = document.createElement('div');
       barraInferior.style.cssText =
-        'display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:rgba(9,19,34,0.95);';
+        'display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:rgba(9,19,34,0.96);';
 
       const thumbs = document.createElement('div');
-      thumbs.style.cssText = 'display:flex;gap:8px;overflow-x:auto;';
+      thumbs.style.cssText = 'display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;';
 
       const dots = document.createElement('div');
       dots.style.cssText = 'display:flex;justify-content:center;gap:6px;';
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.type = 'button';
         btn.textContent = item.legenda || `Foto ${idx + 1}`;
         btn.style.cssText =
-          'padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;';
+          'flex-shrink:0;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;';
         btn.addEventListener('click', () => atualizarFoto(idx));
         thumbs.appendChild(btn);
         botoesThumb.push(btn);
@@ -330,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const imgEl = document.createElement('img');
       imgEl.src = projeto.midia;
       imgEl.alt = projeto.titulo;
+      imgEl.style.cssText = 'width:100%;height:100%;max-height:460px;object-fit:contain;';
       lightboxMediaWrap.appendChild(imgEl);
     }
 
