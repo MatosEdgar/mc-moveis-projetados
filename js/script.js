@@ -64,6 +64,30 @@ document.addEventListener('DOMContentLoaded', () => {
         'Dormitório planejado em MDF: cabeceiras em madeira com painel claro, criado-mudo suspenso central, bancada/módulo suspenso e prateleira superior (camas não incluídas na marcenaria).'
     },
     {
+      titulo: 'Guarda-Roupa Ripado com Espelhos e Puxadores Pretos',
+      categoria: 'dormitorio',
+      categoriaLabel: 'Dormitório',
+      tipo: 'imagem',
+      midia: 'img/guarda-roupa.jpeg',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: guarda-roupa com laterais ripadas amadeiradas, portas centrais em tom escuro com espelhos verticais e puxadores alongados pretos.'
+    },
+    {
+      titulo: 'Guarda-Roupa Ripado com Gavetões e Criado-Mudo',
+      categoria: 'dormitorio',
+      categoriaLabel: 'Dormitório',
+      tipo: 'imagem',
+      midia: 'img/guarda-roupa2.jpeg',
+      galeria: [
+        { src: 'img/guarda-roupa2.jpeg', legenda: 'Guarda-roupa ripado com gavetões' },
+        { src: 'img/guarda-roupa-criado-mudo.jpeg', legenda: 'Conjunto com criado-mudo' }
+      ],
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: guarda-roupa com laterais ripadas, portas claras, puxadores em madeira e gavetões inferiores, acompanhado de criado-mudo branco com detalhe amadeirado.'
+    },
+    {
       titulo: 'Cristaleira em Vidro e Balcão Buffet Sob Medida',
       categoria: 'sala',
       categoriaLabel: 'Sala',
@@ -138,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxWhatsapp = document.getElementById('lightbox-whatsapp');
 
   let videoObserver = null;
+  let navegarGaleriaLightbox = null;
 
   function configurarVideosVisiveis() {
     if (videoObserver) {
@@ -180,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!lightbox || !lightboxMediaWrap) return;
 
     lightboxMediaWrap.innerHTML = '';
+    navegarGaleriaLightbox = null;
 
     if (projeto.tipo === 'video') {
       const videoEl = document.createElement('video');
@@ -199,6 +225,106 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
       lightboxMediaWrap.appendChild(videoEl);
+    } else if (Array.isArray(projeto.galeria) && projeto.galeria.length > 1) {
+      let indiceAtual = 0;
+
+      const container = document.createElement('div');
+      container.style.cssText =
+        'position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;background:#091322;';
+
+      const palco = document.createElement('div');
+      palco.style.cssText =
+        'position:relative;flex:1;width:100%;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;';
+
+      const imgEl = document.createElement('img');
+      imgEl.src = projeto.galeria[0].src;
+      imgEl.alt = projeto.titulo;
+      imgEl.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+
+      const contador = document.createElement('span');
+      contador.style.cssText =
+        'position:absolute;top:12px;left:12px;z-index:4;padding:4px 10px;border-radius:999px;background:rgba(9,19,34,0.82);color:#e5b83b;font-size:12px;font-weight:700;border:1px solid rgba(229,184,59,0.45);';
+
+      const criarSeta = (simbolo, lado, delta) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = simbolo;
+        btn.setAttribute('aria-label', delta < 0 ? 'Foto anterior' : 'Próxima foto');
+        btn.style.cssText = `position:absolute;top:50%;${lado}:12px;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;border:1px solid rgba(229,184,59,0.65);background:rgba(9,19,34,0.82);color:#e5b83b;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          atualizarFoto(indiceAtual + delta);
+        });
+        return btn;
+      };
+
+      const barraInferior = document.createElement('div');
+      barraInferior.style.cssText =
+        'display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:rgba(9,19,34,0.95);';
+
+      const thumbs = document.createElement('div');
+      thumbs.style.cssText = 'display:flex;gap:8px;overflow-x:auto;';
+
+      const dots = document.createElement('div');
+      dots.style.cssText = 'display:flex;justify-content:center;gap:6px;';
+
+      const botoesThumb = [];
+      const botoesDot = [];
+
+      projeto.galeria.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.legenda || `Foto ${idx + 1}`;
+        btn.style.cssText =
+          'padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;';
+        btn.addEventListener('click', () => atualizarFoto(idx));
+        thumbs.appendChild(btn);
+        botoesThumb.push(btn);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Ir para foto ${idx + 1}`);
+        dot.style.cssText =
+          'width:9px;height:9px;border-radius:50%;border:none;padding:0;cursor:pointer;background:rgba(255,255,255,0.35);';
+        dot.addEventListener('click', () => atualizarFoto(idx));
+        dots.appendChild(dot);
+        botoesDot.push(dot);
+      });
+
+      function atualizarFoto(novoIndice) {
+        const total = projeto.galeria.length;
+        indiceAtual = (novoIndice + total) % total;
+        imgEl.src = projeto.galeria[indiceAtual].src;
+        contador.textContent = `${indiceAtual + 1} / ${total}`;
+
+        botoesThumb.forEach((b, i) => {
+          const ativo = i === indiceAtual;
+          b.style.borderColor = ativo ? '#e5b83b' : 'rgba(255,255,255,0.25)';
+          b.style.background = ativo ? '#e5b83b' : 'transparent';
+          b.style.color = ativo ? '#0f1e33' : '#fff';
+        });
+
+        botoesDot.forEach((d, i) => {
+          const ativo = i === indiceAtual;
+          d.style.background = ativo ? '#e5b83b' : 'rgba(255,255,255,0.35)';
+          d.style.transform = ativo ? 'scale(1.2)' : 'scale(1)';
+        });
+      }
+
+      navegarGaleriaLightbox = (delta) => atualizarFoto(indiceAtual + delta);
+      atualizarFoto(0);
+
+      palco.appendChild(imgEl);
+      palco.appendChild(contador);
+      palco.appendChild(criarSeta('&#8249;', 'left', -1));
+      palco.appendChild(criarSeta('&#8250;', 'right', 1));
+
+      barraInferior.appendChild(thumbs);
+      barraInferior.appendChild(dots);
+
+      container.appendChild(palco);
+      container.appendChild(barraInferior);
+      lightboxMediaWrap.appendChild(container);
     } else {
       const imgEl = document.createElement('img');
       imgEl.src = projeto.midia;
@@ -230,6 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
       activeVideo.pause();
     }
 
+    navegarGaleriaLightbox = null;
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -258,7 +385,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `<span class="project-badge project-badge-real">Projeto Real</span>`
         : `<span class="project-badge project-badge-ref">Referência</span>`;
 
-      const acaoTexto = projeto.tipo === 'video' ? 'Ver vídeo ampliado' : 'Ver detalhes';
+      const extraFotos =
+        Array.isArray(projeto.galeria) && projeto.galeria.length > 1
+          ? ` (${projeto.galeria.length} fotos)`
+          : '';
+      const acaoTexto =
+        projeto.tipo === 'video' ? 'Ver vídeo ampliado' : `Ver detalhes${extraFotos}`;
       const acaoIcone = projeto.tipo === 'video' ? 'play-circle' : 'maximize-2';
 
       card.innerHTML = `
@@ -297,8 +429,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (lightboxClose) lightboxClose.addEventListener('click', fecharLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', fecharLightbox);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+    if (!lightbox || !lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') {
       fecharLightbox();
+    } else if (e.key === 'ArrowLeft' && navegarGaleriaLightbox) {
+      navegarGaleriaLightbox(-1);
+    } else if (e.key === 'ArrowRight' && navegarGaleriaLightbox) {
+      navegarGaleriaLightbox(1);
     }
   });
 
