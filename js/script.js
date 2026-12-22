@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.nav-link');
 
   window.addEventListener('scroll', () => {
+    if (!header) return;
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
@@ -219,6 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
       videoEl.controls = true;
       videoEl.setAttribute('muted', '');
       videoEl.setAttribute('playsinline', '');
+      videoEl.style.cssText = 'width:100%;max-width:100%;max-height:460px;object-fit:contain;';
       videoEl.addEventListener('volumechange', () => {
         if (!videoEl.muted || videoEl.volume > 0) {
           videoEl.muted = true;
@@ -228,30 +230,32 @@ document.addEventListener('DOMContentLoaded', () => {
       lightboxMediaWrap.appendChild(videoEl);
     } else if (Array.isArray(projeto.galeria) && projeto.galeria.length > 1) {
       let indiceAtual = 0;
+      let touchStartX = 0;
 
       const container = document.createElement('div');
       container.style.cssText =
-        'position:relative;width:100%;height:100%;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;background:#091322;';
+        'box-sizing:border-box;position:relative;width:100%;max-width:100%;height:100%;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;background:#091322;overflow:hidden;';
 
       const palco = document.createElement('div');
       palco.style.cssText =
-        'position:relative;flex:1;width:100%;min-height:240px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;';
+        'box-sizing:border-box;position:relative;flex:1;width:100%;max-width:100%;min-height:220px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:38px 46px 10px;touch-action:pan-y;';
 
       const imgEl = document.createElement('img');
       imgEl.src = projeto.galeria[0].src;
       imgEl.alt = projeto.titulo;
-      imgEl.style.cssText = 'width:100%;height:100%;max-height:420px;object-fit:contain;border-radius:6px;';
+      imgEl.style.cssText =
+        'box-sizing:border-box;width:100%;max-width:100%;height:100%;max-height:42vh;object-fit:contain;border-radius:6px;';
 
       const contador = document.createElement('span');
       contador.style.cssText =
-        'position:absolute;top:12px;left:12px;z-index:4;padding:4px 10px;border-radius:999px;background:rgba(9,19,34,0.88);color:#e5b83b;font-size:12px;font-weight:700;border:1px solid rgba(229,184,59,0.5);';
+        'position:absolute;top:10px;left:10px;z-index:4;padding:4px 10px;border-radius:999px;background:rgba(9,19,34,0.88);color:#e5b83b;font-size:12px;font-weight:700;border:1px solid rgba(229,184,59,0.5);';
 
       const criarSeta = (simbolo, lado, delta) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.innerHTML = simbolo;
         btn.setAttribute('aria-label', delta < 0 ? 'Foto anterior' : 'Próxima foto');
-        btn.style.cssText = `position:absolute;top:50%;${lado}:10px;transform:translateY(-50%);z-index:5;flex-shrink:0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(229,184,59,0.75);background:rgba(9,19,34,0.88);color:#e5b83b;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;`;
+        btn.style.cssText = `position:absolute;top:50%;${lado}:8px;transform:translateY(-50%);z-index:5;flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(229,184,59,0.75);background:rgba(9,19,34,0.9);color:#e5b83b;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           atualizarFoto(indiceAtual + delta);
@@ -259,12 +263,26 @@ document.addEventListener('DOMContentLoaded', () => {
         return btn;
       };
 
+      palco.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      palco.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          atualizarFoto(indiceAtual + (deltaX < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
       const barraInferior = document.createElement('div');
       barraInferior.style.cssText =
-        'display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:rgba(9,19,34,0.96);';
+        'box-sizing:border-box;width:100%;max-width:100%;display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:rgba(9,19,34,0.96);';
 
       const thumbs = document.createElement('div');
-      thumbs.style.cssText = 'display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;';
+      thumbs.style.cssText = 'display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;max-width:100%;';
 
       const dots = document.createElement('div');
       dots.style.cssText = 'display:flex;justify-content:center;gap:6px;';
@@ -330,20 +348,28 @@ document.addEventListener('DOMContentLoaded', () => {
       const imgEl = document.createElement('img');
       imgEl.src = projeto.midia;
       imgEl.alt = projeto.titulo;
-      imgEl.style.cssText = 'width:100%;height:100%;max-height:460px;object-fit:contain;';
+      imgEl.style.cssText = 'width:100%;max-width:100%;height:100%;max-height:460px;object-fit:contain;';
       lightboxMediaWrap.appendChild(imgEl);
     }
 
-    lightboxCategory.textContent = projeto.real
-      ? `${projeto.categoriaLabel} • Projeto Real`
-      : `${projeto.categoriaLabel} • Referência`;
-    lightboxTitle.textContent = projeto.titulo;
-    lightboxDescription.textContent = projeto.descricao;
+    if (lightboxCategory) {
+      lightboxCategory.textContent = projeto.real
+        ? `${projeto.categoriaLabel} • Projeto Real`
+        : `${projeto.categoriaLabel} • Referência`;
+    }
+    if (lightboxTitle) {
+      lightboxTitle.textContent = projeto.titulo;
+    }
+    if (lightboxDescription) {
+      lightboxDescription.textContent = projeto.descricao;
+    }
 
-    const mensagem = encodeURIComponent(
-      `Olá! Vi o projeto "${projeto.titulo}" no site da MC Móveis Projetados e gostaria de solicitar um orçamento parecido.`
-    );
-    lightboxWhatsapp.href = `https://wa.me/${WHATSAPP_PRINCIPAL}?text=${mensagem}`;
+    if (lightboxWhatsapp) {
+      const mensagem = encodeURIComponent(
+        `Olá! Vi o projeto "${projeto.titulo}" no site da MC Móveis Projetados e gostaria de solicitar um orçamento parecido.`
+      );
+      lightboxWhatsapp.href = `https://wa.me/${WHATSAPP_PRINCIPAL}?text=${mensagem}`;
+    }
 
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
