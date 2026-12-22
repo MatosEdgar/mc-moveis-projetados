@@ -81,11 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
       midia: 'img/guarda-roupa2.jpeg',
       galeria: [
         { src: 'img/guarda-roupa2.jpeg', legenda: 'Guarda-roupa ripado com gavetões' },
-        { src: 'img/guarda-roupa-criado-mudo.jpeg', legenda: 'Conjunto com criado-mudo' }
+        { src: 'img/guarda-roupa-criado-mudo.jpeg', legenda: 'Conjunto no quarto' },
+        { src: 'img/criado-mudo.jpeg', legenda: 'Par de criados-mudos' }
       ],
       real: true,
       descricao:
-        'Projeto real executado sob medida: guarda-roupa com laterais ripadas, portas claras, puxadores em madeira e gavetões inferiores, acompanhado de criado-mudo branco com detalhe amadeirado.'
+        'Projeto real executado sob medida: guarda-roupa com laterais ripadas, portas claras, puxadores em madeira e gavetões inferiores, acompanhado de criados-mudos brancos com detalhe amadeirado.'
     },
     {
       titulo: 'Cristaleira em Vidro e Balcão Buffet Sob Medida',
