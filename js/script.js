@@ -34,6 +34,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const projetos = [
     {
+      titulo: 'Cozinha Planejada, Passa-Prato e Cristaleira',
+      categoria: 'cozinha',
+      categoriaLabel: 'Cozinha',
+      tipo: 'video',
+      midia: 'video/cozinha-passa-prato-cristaleira.mp4',
+      real: true,
+      descricao:
+        'Projeto real executado sob medida: cozinha completa com armários superiores amadeirados, inferiores com nicho aberto, bancada com cooktop e pia, torre/cristaleira em vidro e moldura do passa-prato.'
+    },
+    {
       titulo: 'Cozinha Planejada Completa em "L"',
       categoria: 'cozinha',
       categoriaLabel: 'Cozinha',
