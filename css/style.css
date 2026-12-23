@@ -678,7 +678,7 @@ ul {
   margin-top: 28px;
 }
 
-/* ================= COMO FUNCIONA ================= */
+/* ================= COMO FUNCIONA / COMPROMISSO ================= */
 .step-card {
   background-color: var(--navy-light);
   border: 1px solid var(--border-light);
@@ -717,55 +717,6 @@ ul {
 .step-card p {
   font-size: 0.9rem;
   color: var(--text-light);
-}
-
-/* ================= DEPOIMENTOS ================= */
-.testimonial-card {
-  background-color: var(--white);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-md);
-  padding: 30px 26px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: var(--transition);
-}
-
-.testimonial-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
-
-.testimonial-stars {
-  display: flex;
-  gap: 4px;
-  color: var(--gold-primary);
-  margin-bottom: 16px;
-}
-
-.testimonial-stars svg {
-  width: 17px;
-  height: 17px;
-  fill: var(--gold-primary);
-}
-
-.testimonial-quote {
-  font-size: 0.95rem;
-  color: var(--text-dark);
-  font-style: italic;
-  margin-bottom: 22px;
-}
-
-.testimonial-author strong {
-  display: block;
-  font-size: 0.96rem;
-  color: var(--navy-primary);
-}
-
-.testimonial-author span {
-  font-size: 0.82rem;
-  color: var(--text-muted);
 }
 
 .testimonials-cta {

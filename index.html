@@ -3,89 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="MC Móveis Projetados - Móveis sob medida com acabamento impecável, design moderno e durabilidade em Iparana, Caucaia - CE." />
-  <title>MC Móveis Projetados | Móveis Sob Medida</title>
+  <meta
+    name="description"
+    content="MC Móveis Projetados — Marcenaria sob medida com cozinhas planejadas, dormitórios, salas e ambientes corporativos. Solicite seu orçamento pelo WhatsApp."
+  />
+  <title>MC Móveis Projetados | Marcenaria Sob Medida</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Ícones (Lucide Icons via CDN) -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- CSS Principal -->
   <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-
-  <!-- ================= CABEÇALHO / NAVBAR ================= -->
+  <!-- ================= CABEÇALHO ================= -->
   <header class="header" id="header">
     <div class="container header-container">
-      <a href="#inicio" class="brand" aria-label="Página inicial MC Móveis Projetados">
+      <a href="#inicio" class="brand" aria-label="MC Móveis Projetados">
         <img src="img/logo.jpeg" alt="Logo MC Móveis Projetados" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-title">MC</span>
-          <span class="brand-subtitle">Móveis Projetados</span>
-        </div>
+        <span class="brand-text">
+          <span class="brand-title">MC Móveis</span>
+          <span class="brand-subtitle">Projetados</span>
+        </span>
       </a>
 
-      <nav class="nav" id="nav-menu">
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="nav" id="nav-menu" aria-label="Navegação principal">
         <ul class="nav-list">
-          <li><a href="#inicio" class="nav-link active">Início</a></li>
+          <li><a href="#inicio" class="nav-link">Início</a></li>
           <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
           <li><a href="#ambientes" class="nav-link">Ambientes</a></li>
           <li><a href="#projetos" class="nav-link">Projetos</a></li>
-          <li><a href="#orcamento" class="nav-link">Orçamento</a></li>
+          <li><a href="#compromisso" class="nav-link">Compromisso</a></li>
           <li><a href="#localizacao" class="nav-link">Localização</a></li>
         </ul>
-        <a
-          href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20projetados."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-gold nav-cta"
-        >
-          <i data-lucide="message-circle"></i>
-          Solicitar Orçamento
-        </a>
+        <a href="#orcamento" class="btn btn-gold nav-cta">Solicitar Orçamento</a>
       </nav>
-
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
-        <i data-lucide="menu" id="menu-icon"></i>
-      </button>
     </div>
   </header>
 
-  <!-- ================= SEÇÃO PRINCIPAL (HERO) ================= -->
   <main>
+    <!-- ================= HERO ================= -->
     <section class="hero" id="inicio">
       <div class="hero-overlay"></div>
       <div class="container hero-content">
-        <div class="hero-badge">
-          <i data-lucide="award"></i>
-          <span>Alto Padrão &bull; Sob Medida &bull; Acabamento Fino</span>
-        </div>
-
+        <span class="hero-badge">
+          <i data-lucide="sparkles"></i>
+          Marcenaria Sob Medida
+        </span>
         <h1 class="hero-title">
-          Transformamos seus espaços com <span>elegância, funcionalidade</span> e precisão.
+          Móveis planejados com <span>precisão</span> e acabamento durável
         </h1>
-
         <p class="hero-description">
-          Projetamos e executamos móveis sob medida para cozinhas, dormitórios, salas e ambientes corporativos. Do planejamento à montagem final, cada detalhe é pensado para valorizar o seu imóvel.
+          Projetamos e executamos cozinhas, dormitórios, salas e espaços corporativos
+          pensados para o seu dia a dia, com medição no local e alinhamento direto.
         </p>
-
         <div class="hero-actions">
-          <a
-            href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20meu%20projeto."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-gold btn-lg"
-          >
+          <a href="#orcamento" class="btn btn-gold btn-lg">
             <i data-lucide="message-circle"></i>
-            Pedir Orçamento no WhatsApp
+            Pedir orçamento no WhatsApp
           </a>
           <a href="#projetos" class="btn btn-outline btn-lg">
-            Ver Projetos Realizados
+            Ver portfólio real
           </a>
         </div>
 
@@ -93,22 +87,22 @@
           <div class="highlight-item">
             <i data-lucide="ruler"></i>
             <div>
-              <strong>100% Sob Medida</strong>
-              <span>Aproveitamento total de cada espaço</span>
+              <strong>Sob Medida</strong>
+              <span>Aproveitamento real de cada parede e vão</span>
             </div>
           </div>
           <div class="highlight-item">
-            <i data-lucide="shield-check"></i>
+            <i data-lucide="layers"></i>
             <div>
-              <strong>Material de Primeira</strong>
-              <span>MDF de alta resistência e ferragens duráveis</span>
+              <strong>Acabamento Cuidadoso</strong>
+              <span>Chapas, bordas e ferragens selecionadas</span>
             </div>
           </div>
           <div class="highlight-item">
-            <i data-lucide="clock"></i>
+            <i data-lucide="check-circle-2"></i>
             <div>
-              <strong>Compromisso com Prazo</strong>
-              <span>Entrega e montagem limpas e pontuais</span>
+              <strong>Atendimento Direto</strong>
+              <span>Do projeto à montagem sem intermediários</span>
             </div>
           </div>
         </div>
@@ -119,10 +113,10 @@
     <section class="section section-light" id="diferenciais">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Por que escolher a MC</span>
-          <h2 class="section-title">Confiança e qualidade em cada etapa</h2>
+          <span class="section-tag">Por que escolher</span>
+          <h2 class="section-title">Critérios que sustentam cada entrega</h2>
           <p class="section-subtitle">
-            Unimos atenção técnica, bom gosto estético e compromisso real com quem confia o seu ambiente à nossa equipe.
+            Cada projeto combina funcionalidade, resistência e estética limpa para valorizar o imóvel.
           </p>
         </div>
 
@@ -131,64 +125,71 @@
             <div class="feature-icon">
               <i data-lucide="compass"></i>
             </div>
-            <h3>Planejamento Inteligente</h3>
+            <h3>Modulação Inteligente</h3>
             <p>
-              Cada projeto nasce da rotina de quem vai usar o espaço, otimizando circulação, armazenamento e ergonomia.
+              Divisões internas planejadas para louças, roupas, utensílios e equipamentos
+              sem desperdiçar espaço.
             </p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon">
-              <i data-lucide="layers"></i>
+              <i data-lucide="shield-check"></i>
             </div>
-            <h3>Acabamento de Alto Padrão</h3>
+            <h3>Durabilidade no Uso</h3>
             <p>
-              Cuidado minucioso em alinhamentos, bordas, cores e ferragens para entregar um visual sofisticado e duradouro.
+              Atenção a corrediças, dobradiças, fitas de borda e pontos de fixação para
+              manter o alinhamento.
             </p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon">
-              <i data-lucide="handshake"></i>
+              <i data-lucide="clipboard-check"></i>
             </div>
-            <h3>Atendimento Transparente</h3>
+            <h3>Escopo Transparente</h3>
             <p>
-              Comunicação clara desde o primeiro contato até a finalização da montagem, sem surpresas ou descaso no pós-venda.
+              Definição clara de materiais, cores, prazos e condições antes do início da produção.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= AMBIENTES PLANEJADOS ================= -->
+    <!-- ================= AMBIENTES ================= -->
     <section class="section section-navy" id="ambientes">
       <div class="container">
         <div class="section-header section-header-light">
-          <span class="section-tag">Ambientes</span>
-          <h2 class="section-title">Soluções sob medida para cada cômodo</h2>
+          <span class="section-tag">Especialidades</span>
+          <h2 class="section-title">Ambientes Planejados</h2>
           <p class="section-subtitle">
-            Projetos adaptados ao tamanho, estilo e necessidade do seu espaço residencial ou comercial.
+            Soluções residenciais e comerciais adaptadas à rotina de quem utiliza o espaço.
           </p>
         </div>
 
         <div class="grid-4">
           <article class="room-card">
             <div class="room-image">
-              <img
-                src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
-                alt="Cozinha planejada moderna"
-              />
+              <img src="img/cozinha-armarios-01.jpeg" alt="Cozinha planejada sob medida" loading="lazy" />
             </div>
             <div class="room-body">
-              <h3>Cozinhas &amp; Gourmet</h3>
-              <p>Armários superiores, balcões, gavetões, nichos e espaços planejados para cooktop e eletros.</p>
-              <a
-                href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7amento%20para%20Cozinha%20ou%20%C3%81rea%20Gourmet."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="room-link"
-              >
-                Orçar este ambiente <i data-lucide="arrow-right"></i>
+              <h3>Cozinhas</h3>
+              <p>Torres para eletros, bancadas, gavetões e armários superiores até o teto.</p>
+              <a href="#projetos" class="room-link">
+                Ver projetos <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="room-card">
+            <div class="room-image">
+              <img src="img/guarda-roupa2.jpeg" alt="Dormitório e guarda-roupa planejado" loading="lazy" />
+            </div>
+            <div class="room-body">
+              <h3>Dormitórios</h3>
+              <p>Guarda-roupas ripados, espelhos, criados-mudos e painéis de cabeceira.</p>
+              <a href="#projetos" class="room-link">
+                Ver projetos <i data-lucide="arrow-right"></i>
               </a>
             </div>
           </article>
@@ -196,20 +197,16 @@
           <article class="room-card">
             <div class="room-image">
               <img
-                src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
-                alt="Dormitório e guarda-roupa planejado ilustrativo"
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+                alt="Sala planejada com painel e rack"
+                loading="lazy"
               />
             </div>
             <div class="room-body">
-              <h3>Dormitórios &amp; Closets</h3>
-              <p>Guarda-roupas, cabeceiras, criados e closets pensados para máximo espaço interno e conforto.</p>
-              <a
-                href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7amento%20para%20Dormit%C3%B3rio%20ou%20Closet."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="room-link"
-              >
-                Orçar este ambiente <i data-lucide="arrow-right"></i>
+              <h3>Salas</h3>
+              <p>Cristaleiras, buffets, racks suspensos e painéis com passagem de cabos.</p>
+              <a href="#projetos" class="room-link">
+                Ver projetos <i data-lucide="arrow-right"></i>
               </a>
             </div>
           </article>
@@ -217,41 +214,16 @@
           <article class="room-card">
             <div class="room-image">
               <img
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
-                alt="Sala de estar com painel planejado ilustrativo"
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+                alt="Ambiente corporativo planejado"
+                loading="lazy"
               />
             </div>
             <div class="room-body">
-              <h3>Salas &amp; Painéis</h3>
-              <p>Painéis para TV, racks, nichos, cristaleiras e buffets que integram estética e praticidade à sala.</p>
-              <a
-                href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7amento%20para%20Sala%20ou%20Painel."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="room-link"
-              >
-                Orçar este ambiente <i data-lucide="arrow-right"></i>
-              </a>
-            </div>
-          </article>
-
-          <article class="room-card">
-            <div class="room-image">
-              <img
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
-                alt="Escritório e ambiente corporativo planejado ilustrativo"
-              />
-            </div>
-            <div class="room-body">
-              <h3>Escritórios &amp; Comércio</h3>
-              <p>Estações de trabalho, balcões, armários e expositores que valorizam sua marca e equipe.</p>
-              <a
-                href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7amento%20para%20Escrit%C3%B3rio%20ou%20Espa%C3%A7o%20Comercial."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="room-link"
-              >
-                Orçar este ambiente <i data-lucide="arrow-right"></i>
+              <h3>Corporativo</h3>
+              <p>Estações de trabalho, gaveteiros, armários para documentos e recepções.</p>
+              <a href="#projetos" class="room-link">
+                Ver projetos <i data-lucide="arrow-right"></i>
               </a>
             </div>
           </article>
@@ -259,228 +231,169 @@
       </div>
     </section>
 
-    <!-- ================= GALERIA DE PROJETOS (PORTFÓLIO) ================= -->
+    <!-- ================= PORTFÓLIO ================= -->
     <section class="section section-light" id="projetos">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Portfólio</span>
-          <h2 class="section-title">Inspire-se com nossos projetos</h2>
+          <h2 class="section-title">Projetos Reais e Referências</h2>
           <p class="section-subtitle">
-            Selecione uma categoria abaixo ou clique em qualquer projeto para visualizar os detalhes ampliados.
+            Filtre por ambiente e toque em qualquer cartão para ampliar fotos, galerias ou vídeos.
           </p>
         </div>
 
-        <!-- Botões de Filtro -->
-        <div class="portfolio-filters" role="tablist" aria-label="Filtrar projetos por ambiente">
-          <button class="filter-btn active" data-filter="todos">Todos</button>
-          <button class="filter-btn" data-filter="cozinha">Cozinhas</button>
-          <button class="filter-btn" data-filter="sala">Salas</button>
-          <button class="filter-btn" data-filter="dormitorio">Dormitórios</button>
-          <button class="filter-btn" data-filter="corporativo">Corporativo</button>
+        <div class="portfolio-filters" role="tablist" aria-label="Filtrar projetos">
+          <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+          <button type="button" class="filter-btn" data-filter="cozinha">Cozinha</button>
+          <button type="button" class="filter-btn" data-filter="dormitorio">Dormitório</button>
+          <button type="button" class="filter-btn" data-filter="sala">Sala</button>
+          <button type="button" class="filter-btn" data-filter="corporativo">Corporativo</button>
         </div>
 
-        <!-- Grid preenchido dinamicamente pelo script.js -->
         <div class="portfolio-grid" id="portfolio-grid"></div>
 
         <p class="portfolio-note">
-          * Novos projetos reais estão sendo adicionados continuamente ao nosso catálogo.
+          Itens marcados como <strong>Projeto Real</strong> correspondem a execuções da marcenaria;
+          itens de <strong>Referência</strong> ilustram possibilidades de composição.
         </p>
       </div>
     </section>
 
-    <!-- ================= COMO FUNCIONA ================= -->
-    <section class="section section-navy" id="como-funciona">
+    <!-- ================= COMPROMISSO DE EXECUÇÃO ================= -->
+    <section class="section section-navy" id="compromisso">
       <div class="container">
         <div class="section-header section-header-light">
-          <span class="section-tag">Passo a Passo</span>
-          <h2 class="section-title">Como funciona o seu projeto</h2>
+          <span class="section-tag">Compromisso MC Móveis</span>
+          <h2 class="section-title">Execução Transparente do Projeto à Montagem</h2>
           <p class="section-subtitle">
-            Um processo simples, organizado e acompanhado de perto do primeiro contato até a entrega final.
-          </p>
-        </div>
-
-        <div class="grid-4">
-          <article class="step-card">
-            <span class="step-number">01</span>
-            <h3>Contato &amp; Briefing</h3>
-            <p>Você fala com a nossa equipe pelo WhatsApp, conta o que precisa e compartilha medidas ou ideias.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-number">02</span>
-            <h3>Projeto &amp; Orçamento</h3>
-            <p>Definimos acabamentos, ferragens e layout sob medida com proposta clara e alinhada ao seu objetivo.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-number">03</span>
-            <h3>Fabricação Sob Medida</h3>
-            <p>As peças são produzidas com atenção aos detalhes, cortes precisos e controle de qualidade.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-number">04</span>
-            <h3>Entrega &amp; Montagem</h3>
-            <p>Agendamos a instalação com cuidado, regulagem de portas e gavetas e entrega limpa e pronta para uso.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= DEPOIMENTOS ================= -->
-    <section class="section section-light" id="depoimentos">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Depoimentos</span>
-          <h2 class="section-title">Quem já transformou o espaço</h2>
-          <p class="section-subtitle">
-            Padrão de atendimento e montagem buscado em cada entrega. Já concluiu um projeto com a gente?
+            Em vez de exibir depoimentos simulados antes do lançamento, priorizamos registros
+            reais de obra e um processo direto com o cliente.
           </p>
         </div>
 
         <div class="grid-3">
-          <article class="testimonial-card">
-            <div class="testimonial-stars" aria-label="5 de 5 estrelas">
-              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-            </div>
-            <p class="testimonial-quote">
-              "A cozinha ficou exatamente como imaginávamos. Cada canto foi aproveitado e a montagem foi muito caprichada."
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Levantamento e Medidas</h3>
+            <p>
+              Conferência técnica do ambiente, pontos elétricos, hidráulica e folgas de abertura.
             </p>
-            <div class="testimonial-author">
-              <strong>Cliente Residencial</strong>
-              <span>Cozinha Planejada</span>
-            </div>
           </article>
 
-          <article class="testimonial-card">
-            <div class="testimonial-stars" aria-label="5 de 5 estrelas">
-              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-            </div>
-            <p class="testimonial-quote">
-              "Atendimento direto, sem enrolação, bom acabamento nas portas e gavetas e prazo respeitado do início ao fim."
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Fabricação Sob Medida</h3>
+            <p>
+              Corte, borda e montagem prévia focados em firmeza estrutural e padrão visual.
             </p>
-            <div class="testimonial-author">
-              <strong>Cliente Residencial</strong>
-              <span>Dormitório em MDF</span>
-            </div>
           </article>
 
-          <article class="testimonial-card">
-            <div class="testimonial-stars" aria-label="5 de 5 estrelas">
-              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-            </div>
-            <p class="testimonial-quote">
-              "Os móveis do nosso espaço comercial trouxeram muito mais organização e presença para receber clientes."
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Instalação e Revisão</h3>
+            <p>
+              Nivelamento, regulagem de portas e gavetas e orientação final direto no local.
             </p>
-            <div class="testimonial-author">
-              <strong>Cliente Corporativo</strong>
-              <span>Escritório Sob Medida</span>
-            </div>
           </article>
         </div>
 
         <div class="testimonials-cta">
-          <a
-            href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20deixar%20um%20depoimento%20sobre%20meu%20m%C3%B3vel%20planejado%20com%20a%20MC%20M%C3%B3veis%20Projetados."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-gold"
-          >
-            <i data-lucide="message-circle"></i>
-            Enviar depoimento pelo WhatsApp
+          <a href="#orcamento" class="btn btn-gold btn-lg">
+            Solicitar orçamento sob medida
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ================= FORMULÁRIO DE ORÇAMENTO RÁPIDO ================= -->
+    <!-- ================= ORÇAMENTO ================= -->
     <section class="section section-navy" id="orcamento">
       <div class="container quote-wrapper">
         <div class="quote-info">
-          <span class="section-tag">Orçamento Rápido</span>
-          <h2 class="section-title">Solicite sua proposta pelo WhatsApp</h2>
+          <span class="section-tag">Orçamento</span>
+          <h2 class="section-title">Conte o que você precisa</h2>
           <p class="section-subtitle">
-            Preencha os campos ao lado para gerar uma mensagem organizada com os detalhes do seu ambiente e enviar direto para o atendimento principal.
+            Preencha os dados ao lado para montar uma mensagem organizada e enviar direto
+            para o WhatsApp da MC Móveis Projetados.
           </p>
 
           <div class="quote-benefits">
             <div class="quote-benefit-item">
-              <i data-lucide="check-circle-2"></i>
-              <span>Atendimento direto pelo WhatsApp <strong>(85) 99420-7447</strong></span>
+              <i data-lucide="check"></i>
+              <span>Atendimento personalizado por ambiente</span>
             </div>
             <div class="quote-benefit-item">
-              <i data-lucide="check-circle-2"></i>
-              <span>Orçamento personalizado conforme o ambiente e medidas</span>
+              <i data-lucide="check"></i>
+              <span>Possibilidade de referências de cor e layout</span>
             </div>
             <div class="quote-benefit-item">
-              <i data-lucide="check-circle-2"></i>
-              <span>Ideal para projetos residenciais ou comerciais</span>
+              <i data-lucide="check"></i>
+              <span>Sem burocracia para iniciar a conversa</span>
             </div>
           </div>
         </div>
 
         <form class="quote-form" id="quote-form">
-          <div class="form-group">
-            <label for="client-name">Seu nome *</label>
-            <input
-              type="text"
-              id="client-name"
-              name="clientName"
-              placeholder="Ex.: Mariana Silva"
-              required
-            />
-          </div>
-
           <div class="form-row">
+            <div class="form-group">
+              <label for="client-name">Seu nome *</label>
+              <input
+                type="text"
+                id="client-name"
+                name="client-name"
+                placeholder="Ex.: Ana Paula"
+                required
+              />
+            </div>
+
             <div class="form-group">
               <label for="client-location">Bairro / Cidade</label>
               <input
                 type="text"
                 id="client-location"
-                name="clientLocation"
-                placeholder="Ex.: Caucaia / Fortaleza"
+                name="client-location"
+                placeholder="Ex.: Fortaleza / CE"
               />
-            </div>
-
-            <div class="form-group">
-              <label for="project-environment">Ambiente principal *</label>
-              <select id="project-environment" name="projectEnvironment" required>
-                <option value="" disabled selected>Selecione...</option>
-                <option value="Cozinha / Área Gourmet">Cozinha / Área Gourmet</option>
-                <option value="Dormitório / Closet">Dormitório / Closet</option>
-                <option value="Sala / Painel / Cristaleira">Sala / Painel / Cristaleira</option>
-                <option value="Escritório / Comércio">Escritório / Comércio</option>
-                <option value="Mais de um ambiente">Mais de um ambiente</option>
-              </select>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="project-details">Detalhes do projeto ou medidas aproximadas</label>
+            <label for="project-environment">Ambiente principal *</label>
+            <select id="project-environment" name="project-environment" required>
+              <option value="" disabled selected>Selecione um ambiente</option>
+              <option value="Cozinha Planejada">Cozinha Planejada</option>
+              <option value="Dormitório / Guarda-Roupa">Dormitório / Guarda-Roupa</option>
+              <option value="Sala / Painel / Cristaleira">Sala / Painel / Cristaleira</option>
+              <option value="Escritório / Corporativo">Escritório / Corporativo</option>
+              <option value="Projeto Completo">Projeto Completo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="project-details">Medidas aproximadas ou observações</label>
             <textarea
               id="project-details"
-              name="projectDetails"
+              name="project-details"
               rows="4"
-              placeholder="Conte brevemente o que deseja (ex.: cozinha em L, balcão de pia, armário superior, cristaleira com balcão...)"
+              placeholder="Ex.: mesa dupla para escritório com armário superior, preferência por tons amadeirados..."
             ></textarea>
           </div>
 
           <button type="submit" class="btn btn-gold btn-lg quote-submit">
             <i data-lucide="send"></i>
-            Enviar para o WhatsApp
+            Enviar pelo WhatsApp
           </button>
         </form>
       </div>
     </section>
 
-    <!-- ================= LOCALIZAÇÃO & MAPA ================= -->
+    <!-- ================= LOCALIZAÇÃO ================= -->
     <section class="section section-light" id="localizacao">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Onde Estamos</span>
-          <h2 class="section-title">Localização &amp; Atendimento</h2>
+          <span class="section-tag">Atendimento</span>
+          <h2 class="section-title">Localização e Contato</h2>
           <p class="section-subtitle">
-            Atendemos projetos residenciais e comerciais em Caucaia, Fortaleza e região metropolitana.
+            Fale conosco para alinhar visita técnica, prazos e disponibilidade na região.
           </p>
         </div>
 
@@ -491,47 +404,48 @@
                 <i data-lucide="map-pin"></i>
               </div>
               <div>
-                <h3>Endereço</h3>
-                <p>
-                  Rua Carlos Gomes, 141 &ndash; Guaié, Iparana<br />
-                  Caucaia &ndash; CE, CEP 61628-100
-                </p>
+                <h3>Área de Atuação</h3>
+                <p>Fortaleza e Região Metropolitana — Ceará</p>
               </div>
             </div>
 
             <div class="location-item">
               <div class="location-icon">
-                <i data-lucide="phone-call"></i>
+                <i data-lucide="phone"></i>
               </div>
               <div>
-                <h3>Canais de Atendimento</h3>
-                <p>
-                  WhatsApp Principal: <strong>(85) 99420.7447</strong><br />
-                  WhatsApp Secundário: <strong>(85) 98829.6068</strong>
-                </p>
+                <h3>WhatsApp Comercial</h3>
+                <p>(85) 99420-7447</p>
+              </div>
+            </div>
+
+            <div class="location-item">
+              <div class="location-icon">
+                <i data-lucide="clock"></i>
+              </div>
+              <div>
+                <h3>Horário de Atendimento</h3>
+                <p>Segunda a sexta, em horário comercial</p>
               </div>
             </div>
 
             <div class="location-actions">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Rua+Carlos+Gomes,+141,+Iparana,+Caucaia+-+CE"
+                href="https://wa.me/5585994207447"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-gold"
               >
-                <i data-lucide="navigation"></i>
-                Abrir no Google Maps
+                Abrir conversa no WhatsApp
               </a>
             </div>
           </div>
 
           <div class="map-frame">
             <iframe
-              title="Mapa de localização - Rua Carlos Gomes, 141 - Guaié, Iparana, Caucaia - CE"
-              src="https://maps.google.com/maps?q=Rua%20Carlos%20Gomes%20141,%20Iparana,%20Caucaia%20-%20CE&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              title="Mapa de Fortaleza, Ceará"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-38.65%2C-3.88%2C-38.44%2C-3.69&layer=mapnik"
               loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
             ></iframe>
           </div>
         </div>
@@ -541,94 +455,83 @@
 
   <!-- ================= RODAPÉ ================= -->
   <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#inicio" class="brand" aria-label="Voltar ao início">
-          <img src="img/logo.jpeg" alt="Logo MC Móveis Projetados" class="brand-logo" />
-          <div class="brand-text">
-            <span class="brand-title">MC</span>
-            <span class="brand-subtitle">Móveis Projetados</span>
-          </div>
-        </a>
-        <p>
-          Móveis sob medida com foco em funcionalidade, acabamento e confiança para residências e empresas.
-        </p>
-      </div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand">
+            <img src="img/logo.jpeg" alt="Logo MC Móveis Projetados" class="brand-logo" />
+            <span class="brand-text">
+              <span class="brand-title">MC Móveis</span>
+              <span class="brand-subtitle">Projetados</span>
+            </span>
+          </a>
+          <p>
+            Marcenaria sob medida voltada para funcionalidade, estética e durabilidade em
+            ambientes residenciais e corporativos.
+          </p>
+        </div>
 
-      <div class="footer-links">
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#diferenciais">Diferenciais</a></li>
-          <li><a href="#ambientes">Ambientes</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#orcamento">Solicitar Orçamento</a></li>
-          <li><a href="#localizacao">Localização</a></li>
-        </ul>
-      </div>
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#ambientes">Ambientes</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#compromisso">Compromisso</a></li>
+            <li><a href="#orcamento">Orçamento</a></li>
+          </ul>
+        </div>
 
-      <div class="footer-contact">
-        <h4>Contato &amp; Endereço</h4>
-        <ul>
-          <li>
-            <a
-              href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20MC%20M%C3%B3veis%20Projetados."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i data-lucide="phone-call"></i>
-              <span>(85) 99420.7447 (Principal)</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://wa.me/5585988296068?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20MC%20M%C3%B3veis%20Projetados."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i data-lucide="phone"></i>
-              <span>(85) 98829.6068</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Rua+Carlos+Gomes,+141,+Iparana,+Caucaia+-+CE"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i data-lucide="map-pin"></i>
-              <span>Rua Carlos Gomes, 141 &ndash; Guaié, Iparana, Caucaia &ndash; CE</span>
-            </a>
-          </li>
-        </ul>
+        <div class="footer-contact">
+          <h4>Contato</h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/5585994207447" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="message-circle"></i>
+                <span>WhatsApp: (85) 99420-7447</span>
+              </a>
+            </li>
+            <li>
+              <a href="#localizacao">
+                <i data-lucide="map-pin"></i>
+                <span>Fortaleza / CE e Região</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div class="footer-bottom">
       <div class="container footer-bottom-content">
-        <span>&copy; 2026 MC Móveis Projetados. Todos os direitos reservados.</span>
-        <span>Desenvolvido com HTML, CSS e JavaScript</span>
+        <span>© MC Móveis Projetados. Todos os direitos reservados.</span>
+        <span>Móveis sob medida</span>
       </div>
     </div>
   </footer>
 
-  <!-- ================= MODAL / LIGHTBOX DE PROJETO ================= -->
-  <div class="lightbox" id="project-lightbox" aria-hidden="true" role="dialog" aria-labelledby="lightbox-title">
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="project-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
     <div class="lightbox-dialog">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar visualização">
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightbox-close"
+        aria-label="Fechar visualização"
+      >
         <i data-lucide="x"></i>
       </button>
 
       <div class="lightbox-image-wrap" id="lightbox-media-wrap"></div>
 
       <div class="lightbox-info">
-        <span class="lightbox-category" id="lightbox-category">Categoria</span>
-        <h3 id="lightbox-title">Título do Projeto</h3>
-        <p id="lightbox-description">Descrição detalhada do projeto.</p>
-
+        <span class="lightbox-category" id="lightbox-category"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-description"></p>
         <a
-          href="#"
+          href="https://wa.me/5585994207447"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-gold"
@@ -641,22 +544,16 @@
     </div>
   </div>
 
-  <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+  <!-- ================= WHATSAPP FLUTUANTE ================= -->
   <a
-    href="https://wa.me/5585994207447?text=Ol%C3%A1!%20Estava%20no%20site%20da%20MC%20M%C3%B3veis%20Projetados%20e%20gostaria%20de%20atendimento."
+    href="https://wa.me/5585994207447"
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float"
-    aria-label="Falar no WhatsApp principal (85) 99420-7447"
-    title="Falar no WhatsApp"
+    aria-label="Falar no WhatsApp"
   >
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
-    </svg>
-    <span class="whatsapp-tooltip">Orçamento Rápido</span>
+    <span class="whatsapp-tooltip">Solicitar orçamento</span>
+    <i data-lucide="message-circle"></i>
   </a>
-
-  <!-- JS Principal -->
-  <script src="js/script.js"></script>
 </body>
 </html>
